@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>CNC License - Login</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906343.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC; /* bg-slate-50 */
+            color: #1E293B; /* text-slate-800 */
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem; /* py-8 px-4 */
+        }
+
+        .container {
+            max-width: 1152px; /* max-w-6xl */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem; /* mb-12 */
+        }
+
+        .logo-m {
+            background-color: #F97316; /* approx orange-500 */
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-text {
+            color: #2563EB; /* approx blue-600 */
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+        
+        /* Back button */
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748B; /* text-slate-500 */
+            font-weight: 500; /* font-medium */
+            margin-bottom: 1.5rem; /* mb-6 */
+            text-decoration: none;
+        }
+        .back-button:hover {
+            color: #1E293B; /* hover:text-slate-800 */
+        }
+        .back-button svg {
+            width: 1.25rem; /* w-5 */
+            height: 1.25rem; /* h-5 */
+        }
+
+        /* Card styling */
+        .card {
+            background-color: white;
+            padding: 2rem; /* p-8 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* shadow-lg */
+            border: 1px solid #E2E8F0; /* border-slate-200 */
+            max-width: 448px; /* max-w-md */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card h1 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 600; /* font-semibold */
+            margin-bottom: 0.75rem; /* mb-3 */
+            text-align: center;
+        }
+        
+        /* Subtitle */
+        .card .subtitle {
+             color: #475569; /* text-slate-600 */
+             margin-bottom: 2rem; /* mb-8 */
+             text-align: center;
+        }
+
+        /* Form styling */
+        .card form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* space-y-6 */
+        }
+        
+        .card form div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem; /* mb-1 for label */
+        }
+
+        .card label {
+            font-size: 0.875rem; /* text-sm */
+            font-weight: 500; /* font-medium */
+            color: #334155; /* text-slate-700 */
+        }
+
+        .card input {
+            width: 100%;
+            padding: 0.75rem 1rem; /* px-4 py-3 */
+            border-radius: 0.5rem; /* rounded-lg */
+            border: 1px solid #CBD5E1; /* border border-slate-300 */
+            background-color: #F8FAFC; /* bg-slate-50 */
+            font-size: 1rem;
+        }
+        
+        .card input:focus {
+            outline: none;
+            border-color: #F97316; /* border-orange-300 */
+            box-shadow: 0 0 0 2px #F97316; /* focus:ring-2 focus:ring-orange-500 */
+        }
+        
+        /* To match the focused password input in the screenshot style */
+        .card input#password {
+             border-color: #F97316; /* border-orange-300 */
+             background-color: white;
+        }
+
+        .card button {
+            width: 100%;
+            background-color: #F97316; /* bg-orange-500 */
+            color: white;
+            padding-top: 0.75rem; /* py-3 */
+            padding-bottom: 0.75rem; /* py-3 */
+            border-radius: 0.5rem; /* rounded-lg */
+            font-weight: 600; /* font-semibold */
+            font-size: 1.125rem; /* text-lg */
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .card button:hover {
+            background-color: #EA580C; /* hover:bg-orange-600 */
+        }
+
+        .card p {
+            font-size: 0.875rem; /* text-sm */
+            color: #64748B; /* text-slate-500 */
+            margin-top: 1.5rem; /* mt-6 */
+            text-align: center;
+        }
+
+        .card p a {
+            color: #EA580C; /* text-orange-600 */
+            font-weight: 500; /* font-medium */
+            text-decoration: none;
+        }
+        
+        .card p a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-m">M</div>
+            <span class="logo-text">Maswerklink</span>
+        </header>
+
+        <!-- Back Button -->
+        <!-- Linking to "home.html" as a placeholder for the landing page -->
+        <a href="/index.html" class="back-button">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            Back
+        </a>
+
+        <!-- Login Card -->
+        <div class="card">
+            <h1>Login - CNC Platform</h1>
+            <p class="subtitle">Enter your credentials to access your account</p>
+            
+            <form id="loginForm">
+                <!-- Using your exact form structure elements and IDs -->
+                <div>
+                    <label for="email">Email</label>
+                    <input id="email" placeholder="Email" type="email" required />
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input id="password" placeholder="Password" type="password" required />
+                </div>
+                <div>
+                    <label for="license">License ID</label>
+                    <input id="license" placeholder="License ID" required />
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            
+            <p id="msg"></p>
+            <p>Don't have an account? <a href="/signup.html">Signup</a></p>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>CNC Dashboard</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906343.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Apply Inter font and clean background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC; /* Light gray background */
+            color: #1E293B; 
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1152px; /* max-w-6xl */
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 2rem;
+        }
+        
+        /* --- Header Section --- */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #E2E8F0; /* Separator line */
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+        }
+        .logo-m {
+            background-color: #F97316; /* Orange */
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            color: #1E293B; /* Dark gray */
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+        
+        .sign-out-button {
+            background-color: #2563EB; /* Blue primary color */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem; 
+            font-weight: 600; 
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .sign-out-button:hover {
+            background-color: #1D4ED8; /* Darker blue on hover */
+        }
+
+        /* --- Welcome Area --- */
+        .welcome-section {
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .welcome-section h1 {
+            font-size: 3rem; /* Large font size from image */
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            font-size: 1.125rem; /* Subtitle font size */
+            color: #475569; /* Slate gray */
+            font-weight: 400;
+        }
+        
+        /* The license ID field is kept hidden to support the original JS logic */
+        #license {
+            display: none; 
+        }
+
+        /* --- Feature Cards Grid --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        /* Responsive Grid for mobile */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .welcome-section h1 {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* --- Feature Card Styling --- */
+        .feature-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); 
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
+        }
+        
+        .card-icon svg {
+            width: 3rem; 
+            height: 3rem;
+            color: #F97316; /* Orange icon color */
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon.settings svg {
+            color: #1E293B; /* Darker icon for settings */
+        }
+
+        .card-body h2 {
+            font-size: 1.25rem; 
+            font-weight: 600; 
+            margin-bottom: 0.5rem;
+            color: #1E293B;
+        }
+
+        .card-body p {
+            font-size: 0.875rem; 
+            color: #64748B; 
+            margin-bottom: 1.5rem;
+        }
+
+        .coming-soon-button {
+            display: inline-block;
+            background-color: #E2E8F0; /* Light gray button background */
+            color: #64748B; /* Gray text color */
+            padding: 0.5rem 1rem;
+            border-radius: 9999px; /* Rounded pill shape */
+            font-size: 0.75rem; 
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            width: fit-content;
+            pointer-events: none; /* Make it look like a label, not a button */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Dashboard Header (Maswerklink Logo and Sign Out Button) -->
+        <div class="dashboard-header">
+            <div class="logo-group">
+                <div class="logo-m">M</div>
+                <span class="logo-text">Maswerklink</span>
+            </div>
+            <!-- The button uses the required ID 'logout' -->
+            <button id="logout" class="sign-out-button">Sign Out</button>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <!-- H1 uses the required ID 'welcome' for the JS script -->
+            <h1 id="welcome">Welcome to Your Dashboard</h1>
+            <p>Manage your manufacturer network and collaborations</p>
+            <!-- The license ID is kept for the script to use, but hidden -->
+            <p id="license"></p>
+        </div>
+
+        <!-- Feature Cards Grid (Matching the image layout) -->
+        <div class="features-grid">
+            
+            <!-- Card 1: Partner Network -->
+            <div class="feature-card">
+                <div class="card-content">
+                    <div class="card-icon">
+                        <!-- Icon for Partner Network (People) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.657.252 9.38 9.38 0 0 0 2.657-.252M12 10.5h.001M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM19.5 10.5h-15M13.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM12 4.5c4.5 0 8.243 3.375 9 7.728M3 12.272C3.757 7.875 7.5 4.5 12 4.5m0 0a9.75 9.75 0 0 1 9 9" />
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <h2>Partner Network</h2>
+                        <p>Partner cumistutuetur and and colabaorations</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="coming-soon-button">Coming Soon</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Collaborations -->
+            <div class="feature-card">
+                <div class="card-content">
+                    <div class="card-icon">
+                        <!-- Icon for Collaborations (Document) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-2.25M19.5 14.25v2.625a3.375 3.375 0 0 1-3.375 3.375h-2.25M19.5 14.25v-2.625M12 18V7.5M12 18a4.5 4.5 0 0 0-4.5 4.5M12 18.75V12M12 18.75a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z" />
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <h2>Collaborations</h2>
+                        <p>Mange wamlsctuerr and entlaborations</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="coming-soon-button">Coming Soon</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Settings -->
+            <div class="feature-card">
+                <div class="card-content">
+                    <div class="card-icon settings">
+                        <!-- Icon for Settings (Gear) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75m-9.75 0a1.5 1.5 0 0 1-1.5 1.5h-3c-1.036 0-1.5-.464-1.5-1.5m6.75 0c-.067-1.32-.472-2.5-1.066-3.411-.795-1.22-.888-2.658-.291-3.793.63-.647 1.458-.971 2.316-.971h.25c.858 0 1.686.324 2.316.971.597 1.135.689 2.573.291 3.793-.594.91-1 2.091-1.066 3.411M3 18.75v-2.25m9-5.25v-2.25m9 5.25v-2.25m-9 5.25v2.25m-9-5.25v2.25m18-5.25v2.25m-6-5.25v-2.25m-6 5.25v2.25m18-5.25v-2.25m-6 5.25v2.25m-6-5.25v-2.25m18-5.25v2.25" />
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <h2>Settings</h2>
+                        <p>Reset fsctionnatuially and and raberations</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="coming-soon-button">Coming Soon</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- JavaScript to handle token check and display user info -->
+    <!-- This block is kept identical to your request to preserve functionality -->
+    <script>
+        const token = localStorage.getItem('cnc_token');
+        // Get elements by your required IDs
+        const welcomeElement = document.getElementById('welcome');
+        const licenseElement = document.getElementById('license');
+        const logoutButton = document.getElementById('logout');
+
+        // Check for authentication token
+        if (!token) {
+            // Redirect to login if no token is found
+            window.location.href = 'login.html';
+        } else {
+            // If token exists, display user data
+            // The logic uses the name to update the welcome message
+            const name = localStorage.getItem('cnc_name') || 'Licensed User';
+            const license = localStorage.getItem('cnc_license') || '—';
+            
+            // Update the H1 element using the data
+            welcomeElement.textContent = 'Welcome, ' + name + ' Dashboard';
+            // Update license element (which is visually hidden but functional)
+            licenseElement.textContent = 'License ID: ' + license; 
+            
+            // Logout function on the 'Sign Out' button
+            logoutButton.onclick = () => {
+                // Clear all stored data
+                localStorage.removeItem('cnc_token');
+                localStorage.removeItem('cnc_name');
+                localStorage.removeItem('cnc_license');
+                
+                // Redirect to login page
+                window.location.href = 'login.html';
+            };
+        }
+    </script>
+    
+</body>
+</html>

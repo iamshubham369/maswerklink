@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Panel - CNC License</title>
+
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906343.png" />
+</head>
+<style>
+    /* ========== GENERAL ========== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* ========== HEADER ========== */
+.admin-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.admin-header h1 {
+  font-size: 2rem;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* ========== USER TABLE ========== */
+table {
+  width: 90%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+th, td {
+  padding: 14px 20px;
+  text-align: center;
+}
+
+th {
+  background-color: rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transition: 0.3s ease;
+}
+
+/* ========== BUTTONS ========== */
+button {
+  border: none;
+  outline: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+/* Approve Button */
+.approve-btn {
+  background: #10b981;
+  color: #fff;
+}
+
+.approve-btn:hover {
+  background: #059669;
+  transform: scale(1.05);
+}
+
+/* Delete Button */
+.delete-btn {
+  background: #ef4444;
+  color: #fff;
+  margin-left: 8px;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+/* ========== EMPTY STATE ========== */
+.empty {
+  margin-top: 30px;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  table {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 10px;
+  }
+
+  button {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+</style>
+<body>
+  <div class="card" style="width:80%; height: 90%;">
+    <h1>👨‍💼 CNC Admin Panel</h1>
+    <button id="refreshBtn">🔄 Refresh</button>
+
+    <table id="userTable" border="1" cellspacing="0" cellpadding="8" style="width:100%; margin-top:20px;">
+      <thead>
+        <tr style="background:#0b6efd;color:white;">
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>License ID</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <p id="msg" style="margin-top:10px;"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    async function fetchUsers() {
+      const res = await fetch('/api/admin/users');
+      const users = await res.json();
+      const tbody = document.querySelector('#userTable tbody');
+      tbody.innerHTML = '';
+      users.forEach(u => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${u.name}</td>
+          <td>${u.email}</td>
+          <td>${u.status}</td>
+          <td>${u.licenseId || '—'}</td>
+          <td>
+            <button onclick="approveUser('${u.email}')">✅ Approve</button>
+            <button onclick="deleteUser('${u.email}')">🗑 Delete</button>
+          </td>`;
+        tbody.appendChild(row);
+      });
+    }
+
+    async function approveUser(email) {
+      const licenseId = "CNC-" + Math.floor(100000 + Math.random() * 900000);
+      const res = await fetch(`/api/auth/approve/${email}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ licenseId })
+      });
+      const data = await res.json();
+      Swal.fire("✅ Approved", data.message, "success");
+      fetchUsers();
+    }
+
+    async function deleteUser(email) {
+      const res = await fetch(`/api/admin/delete/${email}`, { method: 'DELETE' });
+      const data = await res.json();
+      Swal.fire("🗑 Deleted", data.message, "info");
+      fetchUsers();
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', fetchUsers);
+    fetchUsers();
+  </script>
+</body>
+</html>

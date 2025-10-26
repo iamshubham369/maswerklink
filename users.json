@@ -1,0 +1,42 @@
+[
+  {
+    "name": "sdfghbn",
+    "email": "codes4634@gmail.com",
+    "password": "$2a$10$cN6OmptKJbISgqVRdrwd4OMg4.pNoUd8deFmYTEQtQ2/ec4Qk.afW",
+    "licenseId": null,
+    "status": "pending",
+    "createdAt": "2025-10-25T18:44:13.271Z"
+  },
+  {
+    "name": "sdfghbn",
+    "email": "neelammanoj305@gmail.com",
+    "password": "$2a$10$ukkyAAwO/iORSQ5lhcbVOuNEJRnP27YCquXQ7rW8KfG7QHLZD.08W",
+    "licenseId": null,
+    "status": "pending",
+    "createdAt": "2025-10-25T18:44:27.613Z"
+  },
+  {
+    "name": "new adminmnbvcvxz",
+    "email": "codes4624@gmail.com",
+    "password": "$2a$10$iB6JNEP5Drq/yB43jncJE.6zoGSGuVN9pNszWKcyrSb2KuGmLU1Sq",
+    "licenseId": null,
+    "status": "pending",
+    "createdAt": "2025-10-25T18:48:42.783Z"
+  },
+  {
+    "name": "industry wale",
+    "email": "singhshubhamevergreen@gmail.com",
+    "password": "$2a$10$3k17V6jMjNYPo36IsnAx2eBm7Z7B6nwdMdyOBMV71uQJrvOT1I/ke",
+    "licenseId": null,
+    "status": "pending",
+    "createdAt": "2025-10-25T18:50:59.775Z"
+  },
+  {
+    "name": "industry wale",
+    "email": "mnasikwala18@gmail.com",
+    "password": "$2a$10$fs1s7fbL.bh6DZ.bemwzHOr5w61TQ/Tm2Bi3jof5E0FMkboDm4.7i",
+    "licenseId": null,
+    "status": "pending",
+    "createdAt": "2025-10-25T18:59:20.186Z"
+  }
+]

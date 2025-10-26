@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CNC Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906343.png" />
+
+</head>
+<body>
+  <div class="card">
+    <h1>CNC Production Dashboard (Dummy)</h1>
+    <p id="welcome"></p>
+    <p id="license"></p>
+    <button id="logout">Logout</button>
+  </div>
+  <script>
+    const token = localStorage.getItem('cnc_token');
+    if (!token) {
+      window.location.href = '/login.html';
+    } else {
+      const name = localStorage.getItem('cnc_name') || 'Licensed User';
+      const license = localStorage.getItem('cnc_license') || '—';
+      document.getElementById('welcome').textContent = 'Welcome, ' + name;
+      document.getElementById('license').textContent = 'License ID: ' + license;
+      document.getElementById('logout').onclick = () => {
+        localStorage.removeItem('cnc_token');
+        localStorage.removeItem('cnc_name');
+        localStorage.removeItem('cnc_license');
+        window.location.href = '/login.html';
+      };
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CNC License - Login</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906343.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon from your example -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906343.png" />
+</head>
+<body>
+       <!-- PAGE 4: Login (was page-sign-in) -->
+        <main id="page-login" data-page>
+            <div class="card">
+                <h1 class="text-3xl font-semibold mb-6 text-center">Login</h1>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <input id="email" name="email" placeholder="Email" type="email" required />
+                    </div>
+                    <div>
+                        <input id="password" name="password" placeholder="Password" type="password" required />
+                    </div>
+                    <div>
+                        <input id="license" name="license" placeholder="License ID" required />
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+                <p id="msg" class="text-center text-red-500 mt-4"></p>
+                <p class="text-center mt-4">Don't have an account? <a href="#" id="btn-go-signup-from-login">Signup</a></p>
+            </div>
+        </main>
+  <script src="/script.js"></script>
+</body>
+</html>

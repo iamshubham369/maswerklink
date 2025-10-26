@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Updated Title -->
+    <title>CNC License - Prototype</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon from your example -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906343.png" />
+    <style>
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for the logo */
+        .logo-m {
+            background-color: #F97316; /* approx orange-500 */
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .logo-text {
+            color: #2563EB; /* approx blue-600 */
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+        /* Hide all pages by default */
+        [data-page] {
+            display: none;
+        }
+        /* Show the active page */
+        [data-page].active {
+            display: block;
+        }
+        
+        /* Replicating user's 'card' style with Tailwind */
+        .card {
+            background-color: white;
+            padding: 2rem; /* p-8 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* shadow-lg */
+            border: 1px solid #e5e7eb; /* border border-slate-200 */
+            max-width: 28rem; /* max-w-md */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Styling for form inputs to match user's implied style */
+        .card input {
+            width: 100%;
+            padding: 0.75rem 1rem; /* px-4 py-3 */
+            border-radius: 0.5rem; /* rounded-lg */
+            border: 1px solid #cbd5e1; /* border border-slate-300 */
+            background-color: #f8fafc; /* bg-slate-50 */
+        }
+        .card input:focus {
+            outline: none;
+            border-color: #F97316; /* border-orange-500 */
+            box-shadow: 0 0 0 2px #F97316; /* focus:ring-2 focus:ring-orange-500 */
+        }
+        
+        /* Styling for form buttons */
+        .card button[type="submit"] {
+            width: 100%;
+            background-color: #F97316; /* bg-orange-500 */
+            color: white;
+            padding-top: 0.75rem; /* py-3 */
+            padding-bottom: 0.75rem; /* py-3 */
+            border-radius: 0.5rem; /* rounded-lg */
+            font-weight: 600; /* font-semibold */
+            font-size: 1.125rem; /* text-lg */
+        }
+        .card button[type="submit"]:hover {
+            background-color: #EA580C; /* hover:bg-orange-600 */
+        }
+        
+        /* Styling for links */
+        .card p a {
+            color: #EA580C; /* text-orange-600 */
+            font-weight: 500; /* font-medium */
+        }
+        .card p a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-7xl px-4 py-8">
+
+        <!-- Header (Common to most pages) -->
+        <header class="flex justify-between items-center mb-12" id="main-header">
+            <div class="flex items-center">
+                <div class="logo-m">M</div>
+                <span class="logo-text">Maswerklink</span>
+            </div>
+            <!-- Sign Out button for Dashboard (now managed by dashboard page logic) -->
+        </header>
+
+        <!-- Back Button (Common to sub-pages) -->
+        <button id="btn-back" class="hidden items-center gap-2 text-slate-500 font-medium mb-6 hover:text-slate-800">
+            <!-- Back Arrow Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg>
+            Back
+        </button>
+        
+        <!-- PAGE 1: Home (Default) -->
+        <main id="page-home" data-page class="active">
+            <h1 class="text-3xl font-semibold text-center mb-4">Maswerklink</h1>
+            <p class="text-xl text-slate-600 text-center mb-12 max-w-2xl mx-auto">
+                Maswerklink helps manufacturers connect and collaborate with trusted partners
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Card 1: Create a License ID (Now Signup) -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-slate-200">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-orange-500 mb-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+                    </svg>
+                    <h2 class="text-2xl font-semibold mb-3">Create a License ID</h2>
+                    <p class="text-slate-600 mb-6">Get started by creating your manufacturer license ID and join our network</p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <span class="flex-shrink-0 w-6 h-6 bg-orange-100 text-orange-600 rounded-full text-sm font-semibold flex items-center justify-center mr-3">1</span>
+                            Submit your information
+                        </li>
+                        <li class="flex items-center">
+                            <span class="flex-shrink-0 w-6 h-6 bg-orange-100 text-orange-600 rounded-full text-sm font-semibold flex items-center justify-center mr-3">2</span>
+                            Receive verification link
+                        </li>
+                        <li class="flex items-center">
+                            <span class="flex-shrink-0 w-6 h-6 bg-orange-100 text-orange-600 rounded-full text-sm font-semibold flex items-center justify-center mr-3">3</span>
+                            Start connecting
+                        </li>
+                    </ul>
+
+                    <button id="btn-go-create" class="w-full bg-orange-500 text-white py-3 rounded-lg font-semibold text-lg hover:bg-orange-600 transition duration-200 flex items-center justify-center gap-2">
+                        <!-- Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+                        </svg>
+                        Create License ID
+                    </button>
+                </div>
+
+                <!-- Card 2: I Have a License ID (Now Login) -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-blue-500">
+                    <!-- Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-blue-600 mb-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                    </svg>
+                    <h2 class="text-2xl font-semibold mb-3">I Have a License ID</h2>
+                    <p class="text-slate-600 mb-6">Sign in to access your manufacturer network and manage collaborations</p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-blue-600">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                            </svg>
+                            Access partner network
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-blue-600">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                            </svg>
+                            Manage collaborations
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-blue-600">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                            </svg>
+                            View shared resources
+                        </li>
+                    </ul>
+
+                    <button id="btn-go-sign-in" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold text-lg hover:bg-blue-700 transition duration-200 flex items-center justify-center gap-2">
+                        <!-- Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                        </svg>
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- PAGE 2: Signup (was page-create-id) -->
+        <main id="page-signup" data-page>
+            <!-- Using card class to mimic your style -->
+            <div class="card">
+                <h1 class="text-3xl font-semibold mb-6 text-center">Signup - CNC Platform</h1>
+                <form id="signupForm" class="space-y-6">
+                    <div>
+                        <!-- NOTE: IDs are unique (signup-name) but name attribute matches your code -->
+                        <input id="name" name="name" placeholder="Full name" required />
+                    </div>
+                    <div>
+                        <input id="email" name="email" placeholder="Email" type="email" required />
+                    </div>
+                    <div>
+                        <input id="password" name="password" placeholder="Password" type="password" required />
+                    </div>
+                    <button type="submit">Sign up</button>
+                </form>
+                <p id="msg" class="text-center text-red-500 mt-4"></p>
+                <p class="text-center mt-4">Already have an account? <a href="#" id="btn-go-login-from-signup">Login</a></p>
+            </div>
+        </main>
+
+        
+     
+
+        <!-- PAGE 4: Login (was page-sign-in) -->
+        <main id="page-login" data-page>
+            <div class="card">
+                <h1 class="text-3xl font-semibold mb-6 text-center">Login</h1>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <input id="email" name="email" placeholder="Email" type="email" required />
+                    </div>
+                    <div>
+                        <input id="password" name="password" placeholder="Password" type="password" required />
+                    </div>
+                    <div>
+                        <input id="license" name="license" placeholder="License ID" required />
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+                <p id="msg" class="text-center text-red-500 mt-4"></p>
+                <p class="text-center mt-4">Don't have an account? <a href="#" id="btn-go-signup-from-login">Signup</a></p>
+            </div>
+        </main>
+        
+        <!-- PAGE 5: Dashboard -->
+        <main id="page-dashboard" data-page>
+            <!-- Using card class to mimic your style -->
+            <div class="card text-center">
+                <h1 class="text-3xl font-semibold mb-6">CNC Production Dashboard (Dummy)</h1>
+                <p id="welcome" class="text-xl mb-2"></p>
+                <p id="license" class="text-lg text-slate-600 mb-6"></p>
+                <button id="logout" class="w-full bg-slate-600 text-white py-3 rounded-lg font-semibold text-lg hover:bg-slate-700 transition duration-200">
+                    Logout
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pages = document.querySelectorAll('[data-page]');
+            const header = document.getElementById('main-header');
+            const btnBack = document.getElementById('btn-back');
+
+            // --- Page Navigation Function ---
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => page.classList.remove('active'));
+                
+                // Show the target page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+
+                // --- UI Element Visibility ---
+                // Show/hide 'Back' button
+                if (pageId === 'page-signup' || pageId === 'page-login') {
+                    btnBack.classList.remove('hidden');
+                    btnBack.classList.add('flex');
+                } else {
+                    btnBack.classList.add('hidden');
+                    btnBack.classList.remove('flex');
+                }
+                
+                // Show/hide header
+                if (pageId === 'page-check-email' || pageId === 'page-dashboard') {
+                     header.classList.add('hidden');
+                } else {
+                    header.classList.remove('hidden');
+                }
+                
+                // --- Dashboard Logic (from user's dashboard.html) ---
+                if (pageId === 'page-dashboard') {
+                    const token = localStorage.getItem('cnc_token');
+                    if (!token) {
+                        showPage('page-login'); // Redirect to login if no token
+                    } else {
+                        const name = localStorage.getItem('cnc_name') || 'Licensed User';
+                        const license = localStorage.getItem('cnc_license') || '—';
+                        
+                        const welcomeEl = document.getElementById('welcome');
+                        const licenseEl = document.getElementById('license');
+                        
+                        if (welcomeEl) welcomeEl.textContent = 'Welcome, ' + name;
+                        if (licenseEl) licenseEl.textContent = 'License ID: ' + license;
+                    }
+                }
+                
+                // Scroll to top on page change
+                window.scrollTo(0, 0);
+            }
+
+            // --- Event Listeners ---
+
+            // Home Page
+            document.getElementById('btn-go-create').addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('page-signup');
+            });
+            document.getElementById('btn-go-sign-in').addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('page-login');
+            });
+            
+            // Navigation Links
+             document.getElementById('btn-go-login-from-signup').addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('page-login');
+            });
+            document.getElementById('btn-go-signup-from-login').addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('page-signup');
+            });
+
+
+            // Back Button
+            btnBack.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('page-home');
+            });
+
+     
+            // Check Email Page
+            document.getElementById('btn-return-home').addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('page-home');
+            });
+             document.getElementById('btn-close-modal').addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('page-home');
+            });
+
+      
+            // Dashboard Page Logout
+            document.getElementById('logout').addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('cnc_token');
+                localStorage.removeItem('cnc_name');
+                localStorage.removeItem('cnc_license');
+                showPage('page-login'); // Go to login page after logout
+            });
+
+            // Show the initial page
+            showPage('page-home');
+        });
+    </script>
+</body>
+</html>
+
